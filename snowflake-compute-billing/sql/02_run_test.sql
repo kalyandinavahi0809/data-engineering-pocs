@@ -1,5 +1,5 @@
 -- 02_run_test.sql: wake each warehouse, run ONE query, suspend immediately.
--- Run once, top to bottom. Each run costs about 0.64 credits on AWS.
+-- Run once, top to bottom. Each run costs about 0.76 credits on AWS.
 USE ROLE ACCOUNTADMIN;
 ALTER SESSION SET USE_CACHED_RESULT = FALSE;
 ALTER SESSION SET QUERY_TAG = 'compute_billing_poc';
@@ -9,11 +9,17 @@ ALTER WAREHOUSE POC_GEN1_XS SUSPEND;
 USE WAREHOUSE POC_GEN2_XS;
 SELECT region_id, COUNT(*) AS events, COUNT(DISTINCT customer_id) AS customers, SUM(amount) AS revenue FROM COMPUTE_BILLING_POC.BENCH.EVENTS GROUP BY region_id ORDER BY region_id;
 ALTER WAREHOUSE POC_GEN2_XS SUSPEND;
+USE WAREHOUSE POC_SNOWPARK_XS;
+SELECT region_id, COUNT(*) AS events, COUNT(DISTINCT customer_id) AS customers, SUM(amount) AS revenue FROM COMPUTE_BILLING_POC.BENCH.EVENTS GROUP BY region_id ORDER BY region_id;
+ALTER WAREHOUSE POC_SNOWPARK_XS SUSPEND;
+USE WAREHOUSE POC_SNOWPARK_M;
+SELECT region_id, COUNT(*) AS events, COUNT(DISTINCT customer_id) AS customers, SUM(amount) AS revenue FROM COMPUTE_BILLING_POC.BENCH.EVENTS GROUP BY region_id ORDER BY region_id;
+ALTER WAREHOUSE POC_SNOWPARK_M SUSPEND;
 USE WAREHOUSE POC_INTERACTIVE_XS;
 ALTER WAREHOUSE POC_INTERACTIVE_XS RESUME IF SUSPENDED;
 SELECT region_id, COUNT(*) AS events, COUNT(DISTINCT customer_id) AS customers, SUM(amount) AS revenue FROM COMPUTE_BILLING_POC.BENCH.EVENTS GROUP BY region_id ORDER BY region_id;
 ALTER WAREHOUSE POC_INTERACTIVE_XS SUSPEND;
 USE WAREHOUSE COMPUTE_WH;
 ALTER SESSION UNSET QUERY_TAG;
--- All three must read SUSPENDED. If one doesn't, suspend it again.
+-- All five must read SUSPENDED. If one doesn't, suspend it again.
 SHOW WAREHOUSES LIKE 'POC_%';

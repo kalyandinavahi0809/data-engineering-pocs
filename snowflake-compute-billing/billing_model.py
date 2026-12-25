@@ -13,9 +13,11 @@ class WarehouseType:
         return self.credits_per_hour * max(seconds_running, self.minimum_seconds) / 3600
 
 
-# X-Small. Gen2 rate is AWS and Google Cloud; Azure is 1.25.
+# X-Small unless named otherwise. Gen2 rate is AWS and Google Cloud; Azure is 1.25.
 GEN1 = WarehouseType(1.0, 60)
 GEN2 = WarehouseType(1.35, 60)
+SNOWPARK_XS = WarehouseType(1.0, 60)  # MEMORY_1X
+SNOWPARK_M = WarehouseType(6.0, 60)  # Medium, MEMORY_16X (the default)
 INTERACTIVE = WarehouseType(0.6, 3600)
 
 
@@ -26,6 +28,6 @@ def crossover_seconds(cheap_to_start: WarehouseType, cheap_to_run: WarehouseType
 
 
 if __name__ == "__main__":
-    for name, wh in (("Gen1", GEN1), ("Gen2", GEN2), ("Interactive", INTERACTIVE)):
+    for name, wh in (("Gen1", GEN1), ("Gen2", GEN2), ("Snowpark XS", SNOWPARK_XS), ("Snowpark M", SNOWPARK_M), ("Interactive", INTERACTIVE)):
         print(f"{name:<12} {wh.credits(5):.6f} credits for one 5-second wake-up")
     print(f"Gen2 costs more than one Interactive hour after {crossover_seconds(GEN2, INTERACTIVE) / 60:.1f} minutes of uptime")

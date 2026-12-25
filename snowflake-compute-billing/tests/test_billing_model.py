@@ -3,9 +3,15 @@ from pathlib import Path
 
 import pytest
 
-from billing_model import GEN1, GEN2, INTERACTIVE, crossover_seconds
+from billing_model import GEN1, GEN2, INTERACTIVE, SNOWPARK_M, SNOWPARK_XS, crossover_seconds
 
-MODEL = {"POC_GEN1_XS": GEN1, "POC_GEN2_XS": GEN2, "POC_INTERACTIVE_XS": INTERACTIVE}
+MODEL = {
+    "POC_GEN1_XS": GEN1,
+    "POC_GEN2_XS": GEN2,
+    "POC_SNOWPARK_XS": SNOWPARK_XS,
+    "POC_SNOWPARK_M": SNOWPARK_M,
+    "POC_INTERACTIVE_XS": INTERACTIVE,
+}
 CSV = Path(__file__).parents[1] / "results" / "measured_2026-12-24.csv"
 
 
