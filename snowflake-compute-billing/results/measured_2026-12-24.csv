@@ -1,0 +1,4 @@
+warehouse,credits_billed,query_total_ms,query_exec_ms
+POC_GEN1_XS,0.016666667,1453,765
+POC_GEN2_XS,0.022500000,1755,1366
+POC_INTERACTIVE_XS,0.600048889,1938,434
