@@ -1,0 +1,79 @@
+case_id,change,style,result
+C00,New rows only,A_STAR,OK
+C00,New rows only,B_NAMED,OK
+C00,New rows only,C_STAR_FIXED,OK
+C00,New rows only,D_STAR_EXCLUDE,OK
+C00,New rows only,E_STAR_EXPR,OK
+C00,New rows only,F_STAR_FULL,OK
+C01,New column,A_STAR,OK
+C01,New column,B_NAMED,"Ignored, no error"
+C01,New column,C_STAR_FIXED,FAILS
+C01,New column,D_STAR_EXCLUDE,OK
+C01,New column,E_STAR_EXPR,Rebuilds once
+C01,New column,F_STAR_FULL,OK
+C02,New column with a default,A_STAR,Rebuilds once
+C02,New column with a default,B_NAMED,"Ignored, no error"
+C02,New column with a default,C_STAR_FIXED,FAILS
+C02,New column with a default,D_STAR_EXCLUDE,Rebuilds once
+C02,New column with a default,E_STAR_EXPR,Rebuilds once
+C02,New column with a default,F_STAR_FULL,OK
+C03,Column dropped,A_STAR,OK
+C03,Column dropped,B_NAMED,FAILS
+C03,Column dropped,C_STAR_FIXED,FAILS
+C03,Column dropped,D_STAR_EXCLUDE,OK
+C03,Column dropped,E_STAR_EXPR,OK
+C03,Column dropped,F_STAR_FULL,OK
+C04,Column renamed,A_STAR,Rebuilds once
+C04,Column renamed,B_NAMED,FAILS
+C04,Column renamed,C_STAR_FIXED,"Rebuilds, old name"
+C04,Column renamed,D_STAR_EXCLUDE,Rebuilds once
+C04,Column renamed,E_STAR_EXPR,Rebuilds once
+C04,Column renamed,F_STAR_FULL,OK
+C05,Number widened,A_STAR,OK
+C05,Number widened,B_NAMED,OK
+C05,Number widened,C_STAR_FIXED,OK
+C05,Number widened,D_STAR_EXCLUDE,OK
+C05,Number widened,E_STAR_EXPR,OK
+C05,Number widened,F_STAR_FULL,OK
+C06,Column dropped and re-added,A_STAR,Rebuilds once
+C06,Column dropped and re-added,B_NAMED,Rebuilds once
+C06,Column dropped and re-added,C_STAR_FIXED,FAILS
+C06,Column dropped and re-added,D_STAR_EXCLUDE,Rebuilds once
+C06,Column dropped and re-added,E_STAR_EXPR,Rebuilds once
+C06,Column dropped and re-added,F_STAR_FULL,OK
+C07,Text column replaced by a number,A_STAR,Rebuilds once
+C07,Text column replaced by a number,B_NAMED,FAILS
+C07,Text column replaced by a number,C_STAR_FIXED,FAILS
+C07,Text column replaced by a number,D_STAR_EXCLUDE,Rebuilds once
+C07,Text column replaced by a number,E_STAR_EXPR,Rebuilds once
+C07,Text column replaced by a number,F_STAR_FULL,OK
+C08,Raw table replaced,A_STAR,Rebuilds once
+C08,Raw table replaced,B_NAMED,Rebuilds once
+C08,Raw table replaced,C_STAR_FIXED,Rebuilds once
+C08,Raw table replaced,D_STAR_EXCLUDE,Rebuilds once
+C08,Raw table replaced,E_STAR_EXPR,Rebuilds once
+C08,Raw table replaced,F_STAR_FULL,OK
+C09,"NOT NULL relaxed, no nulls yet",A_STAR,OK
+C09,"NOT NULL relaxed, no nulls yet",B_NAMED,OK
+C09,"NOT NULL relaxed, no nulls yet",C_STAR_FIXED,OK
+C09,"NOT NULL relaxed, no nulls yet",D_STAR_EXCLUDE,OK
+C09,"NOT NULL relaxed, no nulls yet",E_STAR_EXPR,OK
+C09,"NOT NULL relaxed, no nulls yet",F_STAR_FULL,OK
+C10,"NOT NULL relaxed, nulls arrive",A_STAR,FAILS
+C10,"NOT NULL relaxed, nulls arrive",B_NAMED,FAILS
+C10,"NOT NULL relaxed, nulls arrive",C_STAR_FIXED,FAILS
+C10,"NOT NULL relaxed, nulls arrive",D_STAR_EXCLUDE,FAILS
+C10,"NOT NULL relaxed, nulls arrive",E_STAR_EXPR,FAILS
+C10,"NOT NULL relaxed, nulls arrive",F_STAR_FULL,FAILS
+C11,Schema evolution: JSON has a new field,A_STAR,OK
+C11,Schema evolution: JSON has a new field,B_NAMED,"Ignored, no error"
+C11,Schema evolution: JSON has a new field,C_STAR_FIXED,FAILS
+C11,Schema evolution: JSON has a new field,D_STAR_EXCLUDE,OK
+C11,Schema evolution: JSON has a new field,E_STAR_EXPR,Rebuilds once
+C11,Schema evolution: JSON has a new field,F_STAR_FULL,OK
+C12,Schema evolution: JSON is missing a required field,A_STAR,FAILS
+C12,Schema evolution: JSON is missing a required field,B_NAMED,FAILS
+C12,Schema evolution: JSON is missing a required field,C_STAR_FIXED,FAILS
+C12,Schema evolution: JSON is missing a required field,D_STAR_EXCLUDE,FAILS
+C12,Schema evolution: JSON is missing a required field,E_STAR_EXPR,FAILS
+C12,Schema evolution: JSON is missing a required field,F_STAR_FULL,FAILS
