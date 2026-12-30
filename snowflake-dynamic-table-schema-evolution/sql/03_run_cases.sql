@@ -1,4 +1,4 @@
--- 03_run_cases.sql: runs all 13 cases against all 6 styles. Takes about 15 minutes on an X-Small.
+-- 03_run_cases.sql: runs all 13 cases against all 6 styles. Took 13.5 minutes on an X-Small.
 -- To run a single case instead: CALL RUN_CASE('C01');
 USE ROLE ACCOUNTADMIN;
 USE SCHEMA DT_EVOLUTION_POC.POC;
